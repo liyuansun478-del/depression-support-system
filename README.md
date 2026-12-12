@@ -1,4 +1,13 @@
-# Depression Support Multi-Agent System
+# Depression Support Multi-Agent System  ## Kaggle Online Demo
+
+[Open and Run the Project on Kaggle](https://www.kaggle.com/code/s4805670/notebook944134b37d)
+
+This notebook demonstrates:
+- Synthetic Mood Data
+- Mood Assessment Agent
+- Safety Monitoring Agent
+- Emotional Support Agent
+- Mood Analysis and Visualisation
 
 A small Python research and learning prototype that coordinates three agents to support mood check-ins and supportive conversation. It is **not** a clinical diagnosis, treatment, or crisis assessment system.
 
