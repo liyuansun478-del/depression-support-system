@@ -72,19 +72,41 @@ class MoodAssessmentAgent:
         return frame.reset_index(drop=True)
 
     def history_summary(self) -> dict[str, Any]:
-        """Describe user history without assigning clinical meaning."""
+        """Summarize self-reported mood and sleep without clinical interpretation."""
         frame = self.get_history()
         if frame.empty:
-            return {"count": 0, "average": None, "minimum": None, "maximum": None, "trend": "not enough entries"}
+            return {
+                "count": 0,
+                "average": None,
+                "minimum": None,
+                "maximum": None,
+                "trend": "not enough entries",
+                "sleep_count": 0,
+                "average_sleep_hours": None,
+                "latest_mood_score": None,
+                "latest_sleep_hours": None,
+            }
         scores = frame["mood_score"]
         trend = "not enough entries"
         if len(scores) >= 2:
             change = float(scores.iloc[-1] - scores.iloc[0])
             trend = "higher" if change > 0 else "lower" if change < 0 else "unchanged"
+        sleep_values = pd.to_numeric(frame["sleep_hours"], errors="coerce").dropna()
+        latest = frame.iloc[-1]
         return {
             "count": int(scores.count()),
             "average": float(scores.mean()),
             "minimum": float(scores.min()),
             "maximum": float(scores.max()),
             "trend": trend,
+            "sleep_count": int(sleep_values.count()),
+            "average_sleep_hours": (
+                float(sleep_values.mean()) if not sleep_values.empty else None
+            ),
+            "latest_mood_score": float(latest["mood_score"]),
+            "latest_sleep_hours": (
+                float(latest["sleep_hours"])
+                if pd.notna(latest["sleep_hours"])
+                else None
+            ),
         }

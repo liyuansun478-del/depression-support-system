@@ -24,7 +24,11 @@ def test_mood_entry_is_saved_and_summarized(tmp_path):
     assert path.exists()
     history = agent.get_history()
     assert len(history) == 2
-    assert agent.history_summary()["average"] == 6
+    summary = agent.history_summary()
+    assert summary["average"] == 6
+    assert summary["average_sleep_hours"] == 7.75
+    assert summary["latest_mood_score"] == 7
+    assert summary["latest_sleep_hours"] == 8
 
 
 @pytest.mark.parametrize("score", [0, 11, -1])
@@ -103,6 +107,7 @@ def test_supervisor_routes_ordinary_message_to_support():
     result = supervisor.handle_message("I have felt lonely", conversation=[])
     assert result["route"] == "emotional_support"
     assert support.called is True
+    assert result["response"] == "A supportive mock response."
 
 
 def test_supervisor_records_mood_agent_invocation(tmp_path):
@@ -224,3 +229,14 @@ def test_kaggle_notebook_cells_compile_and_bundle_current_modules():
     )
     for relative_path, encoded in embedded.items():
         assert base64.b64decode(encoded) == (project_root / relative_path).read_bytes()
+
+    markdown = "\n".join(
+        cell["source"] for cell in notebook["cells"] if cell["cell_type"] == "markdown"
+    )
+    code = "\n".join(code_cells)
+    assert "Mood Assessment Agent Results" in markdown
+    assert "Emotional Support Agent Responses" in markdown
+    assert "assessment_result = mood_agent.history_summary()" in code
+    assert "support_agent.respond(" not in code  # Supervisor applies safety before support.
+    assert 'supervisor.handle_message(' in code
+    assert 'item["result"]["response"]' in code
