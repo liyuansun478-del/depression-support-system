@@ -1,0 +1,4 @@
+timestamp,mood_score,mood_note,sleep_hours,daily_activity,source
+2025-01-01T09:00:00+00:00,5,Fictional example entry,7.0,Had breakfast,simulated
+2025-01-02T09:00:00+00:00,6,Fictional example entry,7.5,Read for ten minutes,simulated
+2025-01-03T09:00:00+00:00,4,Fictional example entry,6.0,Took a short walk,simulated

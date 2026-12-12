@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Test and editor files
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+.vscode/
+kaggle/.ipynb_checkpoints/
+kaggle_working/
+
+# User-generated and potentially sensitive local records
+data/mood_history.csv
+data/agent_events.jsonl
+data/mood_chart.png
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
